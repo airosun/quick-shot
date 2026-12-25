@@ -213,8 +213,8 @@ body.hostMode #board.board.boardOverview{padding:66px 12px 12px}
 .abilityIcon .qsi{width:78%;height:78%}
 .abilityIcon{width:46px;height:46px;display:inline-flex;align-items:center;justify-content:center;border-radius:11px;border:2px solid #dbe7f7;background:#1f4377;color:#fff;font-size:26px;font-weight:950;box-shadow:0 3px 10px #0008;animation:popIn .35s var(--ease-out) both}
 .abilityAdd3,.abilityAdd2,.abilityDouble{font-size:22px}
-.abilityHint{background:#168d49}.abilityLockedOut{background:#a72b36}.abilityDouble{background:#d6a92b;color:#111}.abilityPiggyBack{background:#ac6983}
-.hintAction{display:flex;align-items:center;justify-content:center}
+.ability5050{background:#0e7f7e}.abilityHint{background:#168d49}.abilityLockedOut{background:#a72b36}.abilityDouble{background:#d6a92b;color:#111}.abilityPiggyBack{background:#ac6983}
+.hintAction{display:flex;gap:8px;align-items:center;justify-content:center}
 .hintAction:empty{min-height:0}
 .hintAction button .qsi{width:1.2em;height:1.2em;vertical-align:-.25em}
 .revealHint .qsi{width:1.2em;height:1.2em;vertical-align:-.25em}
@@ -402,6 +402,83 @@ body.playerMode #leaderReopen{bottom:calc(12px + env(safe-area-inset-bottom))}
 }
 @media (max-width:380px){body.playerMode #playerActions{padding:5px}body.playerMode .playerBoardHeader h2{font-size:12px}}
 
+/* ---------- game options ---------- */
+.optRow{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:7px 0;text-align:left}
+.optRow+.optRow{border-top:1px solid var(--line-soft)}
+.optName{flex:0 0 170px;font-weight:800;display:flex;align-items:center;gap:8px}
+.optName .qsi{width:1.4em;height:1.4em}
+.optBody{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.optBody small{color:var(--muted)}
+.seg{display:inline-flex;border:1px solid #6d93c9;border-radius:10px;overflow:hidden;background:#183459}
+.seg button{border:0;border-radius:0;box-shadow:none;background:transparent;color:var(--muted);padding:8px 13px;font-size:14px}
+.seg button+button{border-left:1px solid #6d93c966}
+.seg button[aria-pressed="true"]{background:linear-gradient(#ffe697,#f0be47);color:#1d1504}
+.seg button:active:not(:disabled){transform:none}
+.optShuffle{padding:8px 13px;font-size:14px}
+#lobbyOptions{max-width:640px;margin:14px auto 0}
+#hostSetup .templateLink{color:var(--gold);font-weight:700}
+#optionsDialog{border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(180deg,var(--panel-hi),var(--panel));color:var(--text);padding:18px 20px;width:min(94vw,660px);box-shadow:0 20px 60px #000a}
+#optionsDialog::backdrop{background:#0a1c38b3}
+#optionsDialog .optTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+#optionsDialog h2{margin:0;font-size:20px}
+#musicToggle{line-height:0}
+#musicToggle .qsi{width:18px;height:18px}
+
+/* ---------- multiple choice ---------- */
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:clamp(6px,1.2dvh,12px);width:100%;max-width:1100px;margin:clamp(10px,2dvh,22px) auto 0}
+.choices:empty{display:none}
+.choice{display:flex;align-items:center;gap:12px;text-align:left;min-width:0;border-radius:12px;font-weight:800;line-height:1.2}
+.choice{padding:clamp(8px,1.5dvh,16px) 14px;background:#1f4377;border:1px solid #4f7fc2;font-size:clamp(16px,calc(1.3dvh + .8vw),32px)}
+.choice span{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.choice b{flex:0 0 auto;width:1.7em;height:1.7em;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--gold);color:#1d1504;font-size:.85em}
+.choice.out{background:#5a2433;border-color:#a8465a;color:#f3c9d0}
+.choice.out span{text-decoration:line-through}
+.choice.out b{background:#a8465a;color:#fff}
+.choice.right{background:linear-gradient(#1f8a57,#176b43);border:2px solid #67e9a4;box-shadow:0 0 22px #2ad37a55;animation:revealIn .5s var(--ease-out) both}
+.questionImage.swapIn{animation:revealIn .6s var(--ease-out) both}
+
+/* ---------- clock ---------- */
+.clockWho{max-width:12ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#clock.answerClock{color:#fff!important;background:#1a8a4c!important;border:1px solid #67e9a4!important;border-radius:999px;padding:5px 16px;font-size:clamp(20px,3dvh,32px)!important}
+#clock.urgent{color:#fff!important;background:#bd2b3d!important;border:1px solid #ff8b9a!important}
+
+/* ---------- GOAL roll-off ---------- */
+#tieWrap{text-align:center}
+#tieWrap h3{margin:0;font-size:clamp(20px,3dvh,34px);color:#ffe18d;letter-spacing:.05em}
+#tieRound{color:var(--muted);font-weight:700}
+#tieCards{display:flex;justify-content:center;flex-wrap:wrap;gap:clamp(8px,1.6vw,20px);margin:clamp(6px,1.4dvh,14px) 0}
+.tieCard{display:grid;grid-template-columns:auto auto;align-items:center;justify-content:center;gap:4px 8px;min-width:clamp(130px,15vw,220px);padding:10px 14px;border-radius:14px;background:#1f4377;border:2px solid #4f7fc2;font-size:clamp(15px,2.2dvh,24px);transition:opacity .3s,box-shadow .3s,border-color .3s}
+.tieCard>.token{justify-self:end}.tieCard>strong{justify-self:start}
+.tieCard .die,.tieCard .tieState{grid-column:1/-1;justify-self:center}
+.tieCard .die{font-size:clamp(56px,12dvh,120px)!important}
+.tieState{font-weight:800;color:var(--muted)}
+.tieCard.best{border-color:var(--gold);box-shadow:0 0 26px #ffd87388}.tieCard.best .tieState{color:var(--gold)}
+.tieCard.lost{opacity:.55}
+#tieHistory{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 18px;color:var(--muted);font-size:14px}
+body.hostMode #tieWrap{flex:0 0 auto}
+body.playerMode #tieWrap{flex:1 1 0;min-height:0;overflow-y:auto}
+body.playerMode .tieCard{min-width:104px;padding:8px}
+body.playerMode .tieCard .die{font-size:clamp(46px,9dvh,76px)!important}
+body.hostMode[data-phase="lobby"] #setupPanel{max-height:64dvh;padding:12px 18px}
+body.hostMode[data-phase="lobby"] .roomSection{gap:0}
+@media (min-width:900px){
+  body.hostMode[data-phase="lobby"] #setupPanel .roomCodeBig{font-size:clamp(40px,min(6vw,10dvh),92px);line-height:1.1}
+  body.hostMode[data-phase="lobby"] #hostSetup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center;max-width:1240px;margin:0 auto}
+  body.hostMode[data-phase="lobby"] #lobbyOptions{margin:0;width:100%}
+  body.hostMode[data-phase="lobby"] .optRow{padding:5px 0}
+}
+/* picture and choices side by side on the host screen, so both are always in view */
+body.hostMode #questionWrap>.panel.picChoices:first-child{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:8px 20px;align-items:center;padding-top:34px;padding-bottom:12px}
+body.hostMode .picChoices .question{grid-column:1/-1;font-size:clamp(20px,calc(2dvh + 1vw),46px)}
+body.hostMode .picChoices .questionImage{grid-column:1;grid-row:2;width:100%;height:100%;max-height:none;min-height:0;margin:0;background:none;border:0;box-shadow:none}
+body.hostMode .picChoices .choices{grid-column:2;grid-row:2;grid-template-columns:1fr;margin:0;gap:7px}
+body.hostMode .picChoices .choice{padding:clamp(5px,1dvh,14px) 12px}
+body.hostMode .picChoices .revealHint{grid-column:1/-1;padding:2px}
+body.playerMode .picChoices .questionImage{max-height:min(19dvh,180px)}
+body.hostMode #questionWrap>.panel:first-child,body.playerMode #questionWrap>.panel:first-child{justify-content:safe center}
+body.playerMode .choices{gap:6px;margin-top:10px}
+body.playerMode .choice{padding:7px 9px;gap:8px;font-size:clamp(13px,1.9dvh,18px)}
+
 /* ---------- keyframes (transform / opacity only where it loops) ---------- */
 @keyframes twinkle{from{opacity:.25;transform:scale(.7) rotate(-10deg)}to{opacity:1;transform:scale(1.35) rotate(15deg)}}
 @keyframes secretGlow{50%{transform:scale(1.08)}}
@@ -426,4 +503,4 @@ body.hostMode #landed,body.hostMode #piggyNotice{--bx:-50%}
   .space[data-type="Double"]::after,.space[data-type="Double"]::before,.secretSymbol{animation:none}
   .die.rolling{animation-duration:.4s}
 }
-</style></head><body><header><h1><span data-qs-icon="target"></span>Quick Shot</h1><span id="identity"></span></header><main><div id="error"></div><section id="entry" class="panel"><h2>Choose how to play</h2><div class="row"><button id="hostOption" class="big">HOST</button><button id="playerOption" class="big alt">PLAYER</button></div><div id="hostEntry" class="hidden"><h3>Host a game</h3><button id="create">Create Host Lobby</button></div><div id="playerEntry" class="hidden"><h3>Join a game</h3><div class="row"><input id="code" placeholder="Lobby code" maxlength="5" autocapitalize="characters" autocomplete="off" spellcheck="false" style="text-transform:uppercase"><input id="name" placeholder="Player name" maxlength="12"><select id="color"></select><select id="shape"></select><button id="join">Join Lobby</button></div></div></section><section id="game" class="hidden"><div id="setupToggleWrap" class="setupToggle hidden"><button id="toggleRoom" class="alt">Hide Room & Question Set</button><button id="openAnswerMonitorTop" class="alt">OPEN ANSWER MONITOR</button><button id="openQuestionLog" class="alt">OPEN QUESTION LOG</button></div><div id="setupPanel" class="panel"><div class="roomSection"><strong id="room" class="roomCodeBig"></strong><span id="status" class="muted"></span></div><div id="hostSetup" class="hidden"><p>Upload an Excel file with row 1 as headers and columns A: ID, B: Question, C: Answer, D: Hint, E: Images (optional image URL).</p><input type="file" id="file" accept=".xlsx,.xls"><div id="uploadInfo" role="status" style="white-space:pre-wrap;margin-top:10px"></div></div></div><div id="boardWrap" class="panel"><div class="playerBoardHeader"><h2>Game Board <small class="muted">Scroll horizontally →</small></h2><div id="boardZoomControls" class="boardZoomControls"><button id="zoomOut" type="button" class="alt">− Zoom Out</button><button id="zoomIn" type="button" class="alt">+ Zoom In</button></div><div id="players" class="boardStatus"></div></div><div id="landed" class="landedBanner hidden"></div><div id="piggyNotice" class="piggyNotice hidden"></div><div id="board" class="board"></div></div><div id="questionWrap" class="overlay hidden"><div class="panel"><div class="muted" id="qid"></div><div class="question" id="question"></div><img id="questionImage" class="questionImage hidden" alt="Question image" referrerpolicy="no-referrer"><div id="answer" class="answer hidden"></div><div id="revealHint" class="revealHint hidden"></div><div id="clock"></div></div><div class="panel"><h3>Buzz queue</h3><div id="queue"></div></div></div><div id="rollWrap" class="panel hidden"><div class="die" id="die" data-qs-icon="die3d"></div><div id="rollInfo" style="text-align:center"></div></div><div id="choiceWrap" class="panel hidden"><h3 id="choiceTitle"></h3><div id="targets" class="row"></div></div><div id="winner" class="winner hidden"></div><button id="leaderReopen" class="alt hidden" type="button"><span data-qs-icon="trophy"></span> View Final Leaderboard</button><section id="leaderboard" class="hidden" aria-label="Final leaderboard"><div class="leaderTop"><h2><span data-qs-icon="trophy"></span> FINAL LEADERBOARD</h2><button id="leaderClose" class="leaderClose">Close</button></div><div class="leaderScroll"><table><thead id="leaderHead"></thead><tbody id="leaderBody"></tbody></table></div></section><div id="notice" class="notice"></div><div id="questionStatusNotice" class="questionStatusNotice hidden" role="status"></div><div id="playerActions" class="panel hidden"><div id="hintAction" class="hintAction"></div><div class="row" id="actions"></div><div id="abilityTray" class="abilityTray" aria-label="Active abilities"></div><div id="privateHint" class="answer hidden"></div></div><div id="hostControls" class="controls hidden"></div></section></main><script src="/socket.io/socket.io.js"></script><script src="/icons.js"></script><script src="/app.js"></script></body></html>
+</style></head><body><header><h1><span data-qs-icon="target"></span>Quick Shot</h1><span id="identity"></span></header><main><div id="error"></div><section id="entry" class="panel"><h2>Choose how to play</h2><div class="row"><button id="hostOption" class="big">HOST</button><button id="playerOption" class="big alt">PLAYER</button></div><div id="hostEntry" class="hidden"><h3>Host a game</h3><button id="create">Create Host Lobby</button></div><div id="playerEntry" class="hidden"><h3>Join a game</h3><div class="row"><input id="code" placeholder="Lobby code" maxlength="5" autocapitalize="characters" autocomplete="off" spellcheck="false" style="text-transform:uppercase"><input id="name" placeholder="Player name" maxlength="12"><select id="color"></select><select id="shape"></select><button id="join">Join Lobby</button></div></div></section><section id="game" class="hidden"><div id="setupToggleWrap" class="setupToggle hidden"><button id="toggleRoom" class="alt">Hide Room & Question Set</button><button id="openAnswerMonitorTop" class="alt">OPEN ANSWER MONITOR</button><button id="openQuestionLog" class="alt">OPEN QUESTION LOG</button><button id="openOptions" class="alt">OPTIONS</button><button id="musicToggle" class="alt" type="button"></button></div><div id="setupPanel" class="panel"><div class="roomSection"><strong id="room" class="roomCodeBig"></strong><span id="status" class="muted"></span></div><div id="hostSetup" class="hidden"><div class="uploadSide"><p>Upload an Excel file with row 1 as headers and columns A: ID, B: Question, C: Answer, D: Hint, E: Images (optional image URL). Optional extra columns: Reveal Image, Wrong 1, Wrong 2, Wrong 3 (for multiple choice). <a class="templateLink" href="/question-template.xlsx">Download a template</a></p><input type="file" id="file" accept=".xlsx,.xls"><div id="uploadInfo" role="status" style="white-space:pre-wrap;margin-top:10px"></div></div><div id="lobbyOptions"></div></div></div><div id="boardWrap" class="panel"><div class="playerBoardHeader"><h2>Game Board <small class="muted">Scroll horizontally →</small></h2><div id="boardZoomControls" class="boardZoomControls"><button id="zoomOut" type="button" class="alt">− Zoom Out</button><button id="zoomIn" type="button" class="alt">+ Zoom In</button></div><div id="players" class="boardStatus"></div></div><div id="landed" class="landedBanner hidden"></div><div id="piggyNotice" class="piggyNotice hidden"></div><div id="board" class="board"></div></div><div id="questionWrap" class="overlay hidden"><div class="panel"><div class="muted" id="qid"></div><div class="question" id="question"></div><img id="questionImage" class="questionImage hidden" alt="Question image" referrerpolicy="no-referrer"><div id="choices" class="choices"></div><div id="answer" class="answer hidden"></div><div id="revealHint" class="revealHint hidden"></div><div id="clock"></div></div><div class="panel"><h3>Buzz queue</h3><div id="queue"></div></div></div><div id="rollWrap" class="panel hidden"><div class="die" id="die" data-qs-icon="die3d"></div><div id="rollInfo" style="text-align:center"></div></div><div id="tieWrap" class="panel hidden"><h3>GOAL ROLL-OFF</h3><div id="tieRound"></div><div id="tieCards"></div><div id="tieHistory"></div></div><div id="choiceWrap" class="panel hidden"><h3 id="choiceTitle"></h3><div id="targets" class="row"></div></div><div id="winner" class="winner hidden"></div><button id="leaderReopen" class="alt hidden" type="button"><span data-qs-icon="trophy"></span> View Final Leaderboard</button><section id="leaderboard" class="hidden" aria-label="Final leaderboard"><div class="leaderTop"><h2><span data-qs-icon="trophy"></span> FINAL LEADERBOARD</h2><button id="leaderClose" class="leaderClose">Close</button></div><div class="leaderScroll"><table><thead id="leaderHead"></thead><tbody id="leaderBody"></tbody></table></div></section><dialog id="optionsDialog" aria-label="Game options"><div class="optTop"><h2>Game options</h2><button id="optionsClose" class="alt" type="button">Done</button></div><div id="optionsBody"></div></dialog><div id="notice" class="notice"></div><div id="questionStatusNotice" class="questionStatusNotice hidden" role="status"></div><div id="playerActions" class="panel hidden"><div id="hintAction" class="hintAction"></div><div class="row" id="actions"></div><div id="abilityTray" class="abilityTray" aria-label="Active abilities"></div><div id="privateHint" class="answer hidden"></div></div><div id="hostControls" class="controls hidden"></div></section></main><script src="/socket.io/socket.io.js"></script><script src="/icons.js"></script><script src="/controls.js"></script><script src="/music.js"></script><script src="/app.js"></script></body></html>

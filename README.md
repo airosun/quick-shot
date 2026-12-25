@@ -16,15 +16,28 @@
 3. The host uploads a question spreadsheet and starts the game once everyone has joined.
 4. All players begin on **START (space 0)**. The host advances the game using the on-screen controls.
 
+## Game options
+
+Set these in the lobby, or at any time with **OPTIONS** (also in the Answer Monitor pop-out).
+
+| Option | What it does |
+| --- | --- |
+| **Multiple choice** | On/off. Shows the choices on the host and player screens and adds two 50:50 spaces. Set it in the lobby; a change mid-game applies to the next game. |
+| **Board** | **Classic** or **Random**. Random puts the same spaces in a new order each game. No Swap or Double is within a die roll (6 spaces) of a Choose, and no Add 2, Add 3 or Double appears after space 37. **Shuffle again** redraws it in the lobby. |
+| **Answer timer** | On/off, 5 to 30 seconds. Starts for each player as their turn to answer begins. |
+| **Answering music** | On/off. Plays on the host screen while a player is answering. |
+
+**Multiple choice** plays exactly like the standard game: players buzz in and answer aloud, and the host presses **CORRECT** or **INCORRECT**. Nobody taps an answer. Questions without wrong choices in the sheet are asked as standard questions.
+
 ## The trivia round
 
 1. The host displays a question to everyone. The game initially keeps players' buzzers **LOCKED**.
 2. After a random delay of approximately **1–5 seconds**, eligible players can buzz in. Some board abilities change this timing or who can buzz.
 3. The first eligible player to buzz gets the chance to answer. The host judges the response **CORRECT** or **INCORRECT**.
-4. If the answer is incorrect, the next player in the buzz queue can try. The host may start or pause the **10-second answer timer**.
+4. If the answer is incorrect, the next player in the buzz queue can try. The host may start a **10-second question timer**; it pauses by itself when someone buzzes in and can be resumed. The answer timer shows **TIME'S UP!** at zero and the host still makes the call.
 5. When a player answers correctly, the host reveals the answer and advances to that player's roll. If no one answers correctly, the host reveals the answer and moves on to another question.
 
-The host can open a **private Answer Monitor** to see the correct answer and hint without revealing them to the players. The host can also open a separate **Question Log** window at any point (see below). When the answer is revealed to everyone, the question’s hint appears beneath the answer. On desktop and laptop computers, players can press **Space** to buzz when their buzzer is enabled.
+The host can open a **private Answer Monitor** to see the correct answer and hint without revealing them to the players, and to **run the whole game from that window** (start, next, correct/incorrect, timers, reveal, options). The host can also open a separate **Question Log** window at any point (see below). When the answer is revealed to everyone, the question’s hint appears beneath the answer. On desktop and laptop computers, players can press **Space** to buzz when their buzzer is enabled.
 
 ## Rolling and moving
 
@@ -34,7 +47,7 @@ The host can open a **private Answer Monitor** to see the correct answer and hin
 - Special movement bonuses or choices may change how far the player travels.
 - To win, a player must land **exactly on GOAL, space 50**. A roll that would go beyond space 50 is an **overshoot**: the player stays where they are and does not activate that space again.
 - After three consecutive overshoots, the game limits the overshooting die faces to help the player reach the goal; an overshoot is still possible.
-- If multiple players reach GOAL on the same movement (for example, through a piggyback), the tied players enter a **highest-die roll-off**. A tied roll-off repeats until there is one winner.
+- If multiple players reach GOAL on the same movement (for example, through a piggyback), the tied players enter a **highest-die roll-off**. Every roll is shown on the host screen and on phones. A tied roll-off repeats until there is one winner.
 
 ## Board spaces and abilities
 
@@ -49,6 +62,7 @@ The board has **51 spaces, numbered 0–50**. Landing on a special space activat
 | **Double** ×2 | Doubles the number on the player's **next roll**. |
 | **Choose** 🎯 | On their next roll, the player chooses a number from **1 to 6** instead of rolling randomly. |
 | **Hint** 💡 | Gives the player a single-use hint they can use while answering a question. A hint counts as used only when activated; hints do not stack. |
+| **50:50** | Multiple choice games only: two Blank spaces become 50:50 spaces. Gives the player a single-use 50:50, used like a Hint while answering. It removes two wrong choices on that player's screen only (at least one wrong choice always stays). They do not stack, and it can only be used on a question with two or more wrong choices. |
 | **Swap** 🔄 | The player chooses another player and confirms the swap. Their board positions exchange; neither new position triggers another landing effect. |
 | **Piggy Back** 🐷 | The player selects and confirms another player to ride on. When that player next moves, the rider moves the same number of spaces too, provided the move does not overshoot. The ride is then consumed. |
 | **Head Start** ⏱️ | On the next affected question, the player gets the normal buzzer unlock while other players wait an additional **5 seconds**. |
@@ -86,6 +100,7 @@ Its columns are represented by icons; hover over an icon, or tap it on a touch s
 | **Choose Spaces** 🎯 | Number of Choose spaces landed on. |
 | **Chosen Movement** 🎯👣 | Sum of movement values chosen for Choose rolls. |
 | **Hints** 💡 | Hints actually used, not merely collected. |
+| **50:50s Used** | 50:50s actually used (multiple choice games only). |
 | **Swaps** 🔄 | Times the player participated in a swap, as initiator or target. The number **in parentheses** is how many Swap spaces the player personally landed on (for example, **5 (2)**). |
 | **Piggy Backs** 🐷 | Piggy Back spaces landed on. |
 | **Piggy Back Distance** 🐷👣 | Total distance traveled as a piggyback rider. |
@@ -122,6 +137,8 @@ Create an **.xlsx or .xls** workbook. Use the first worksheet and columns **A–
 - **Hint** is optional.
 - **Show** (column F) is for the question-set creator only. It is ignored by the game and never displayed to players or the host.
 - **Images** is optional: supply a public `http://` or `https://` image URL or an Excel hyperlink to an image.
+- **Optional columns after F**, matched by heading in any order: **Reveal Image** (a second picture that replaces the first when the answer is revealed, for blurred pictures) and **Wrong 1**, **Wrong 2**, **Wrong 3** (for multiple choice, up to 5). Questions that leave these empty are asked as standard questions.
+- The lobby has a **Download a template** link with these columns filled in.
 - The host uploads the workbook before starting. Invalid sheets are rejected with an explanation.
 - Questions are selected without repeating a question ID until the set's unused questions are exhausted. Question history is tracked by **uploaded filename** (without extension), so reusing a filename retains its question history.
 - The number displayed during play counts **questions shown in the current game**, rather than showing the spreadsheet's ID.
